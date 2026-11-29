@@ -92,15 +92,11 @@
   }
   .mark-email:hover::after, .mark-email:focus-visible::after{ opacity:1; transform:translate(-50%, 0); }
   .header-orb{
-    position:relative; flex:none; width:10px; height:10px; border-radius:0 80% 0 80%;
+    position:relative; flex:none; width:10px; height:10px; border-radius:50%;
     background:linear-gradient(135deg, var(--leaf), var(--leaf-deep));
     box-shadow:0 0 0 3px rgba(169,209,142,.25);
-    transform:rotate(-10deg);
   }
-  .header-orb::after{
-    content:""; position:absolute; left:1px; bottom:1px; width:11px; height:1px;
-    background:rgba(251,248,239,.55); transform-origin:left; transform:rotate(-45deg);
-  }
+  .header-orb::after{ content:none; }
   nav ul{ list-style:none; display:flex; align-items:center; gap:8px; font-size:11px; }
   nav a{
     position:relative; display:inline-flex; align-items:center; gap:7px;
@@ -109,7 +105,7 @@
     text-transform:uppercase; letter-spacing:.04em;
     transition:color .15s ease, border-color .15s ease, background .15s ease, transform .15s ease;
   }
-  nav a::before{ content:""; width:6px; height:6px; border:1px solid currentColor; border-radius:0 70% 0 70%; transition:background .15s ease, box-shadow .15s ease, transform .2s ease; }
+  nav a::before{ content:""; width:6px; height:6px; border:1px solid currentColor; border-radius:50%; transition:background .15s ease, box-shadow .15s ease, transform .2s ease; }
   nav a:hover::before{ transform:rotate(-20deg) scale(1.15); }
   nav a:hover{ color:var(--gold); border-color:var(--gold); background:var(--noir); transform:translateY(-1px); }
   nav a:hover::before, nav a:focus-visible::before{ background:var(--gold); box-shadow:0 0 7px rgba(46,90,136,.95); }
@@ -161,7 +157,7 @@
     box-shadow:5px 5px 0 var(--rust);
     transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
   }
-  .btn::before{ content:""; width:10px; height:10px; border:2px solid currentColor; border-radius:0 70% 0 70%; transition:transform .2s ease; }
+  .btn::before{ content:""; width:10px; height:10px; border:2px solid currentColor; border-radius:50%; transition:transform .2s ease; }
   .btn:hover::before{ transform:rotate(-25deg); }
   .btn::after{ content:"→"; font-size:16px; line-height:1; transition:transform .18s ease; }
   .btn:hover{ transform:translateY(-2px); border-color:var(--cta); box-shadow:5px 5px 0 rgba(147,171,137,.42); }
@@ -747,7 +743,7 @@
   .falling-leaves{ position:absolute; inset:0; pointer-events:none; z-index:0; }
   .falling-leaves span{
     position:absolute; top:-30px; left:var(--x); width:12px; height:12px;
-    border-radius:0 80% 0 80%; background:var(--c, var(--leaf)); opacity:0;
+    border-radius:50%; background:var(--c, var(--leaf)); opacity:0;
     animation:fall var(--t, 14s) linear var(--d, 0s) infinite;
   }
   @keyframes fall{
@@ -765,11 +761,11 @@
   body > section:not(.hero)::after{
     content:""; position:absolute; top:-6px; left:50%; width:12px; height:12px;
     transform:translateX(-50%);
-    border-radius:0 80% 0 80%; background:var(--leaf-lite); border:1.5px solid var(--leaf-deep);
+    border-radius:50%; background:var(--leaf-lite); border:1.5px solid var(--leaf-deep);
   }
 
   /* leaf-shaped markers */
-  .domain-row .dot{ border-radius:0 80% 0 80%; width:14px; height:14px; transition:transform .25s ease; }
+  .domain-row .dot{ border-radius:50%; width:14px; height:14px; transition:transform .25s ease; }
   .domain-row:hover .dot{ transform:rotate(-30deg) scale(1.15); }
   .about-panel .detail-block li::before,
   .sheet-body li::before{ border-radius:50%; width:6px; height:6px; background:var(--ink-dim); }
@@ -783,8 +779,8 @@
     background:var(--bark-lite); transform:translateX(-50%) rotate(12deg);
   }
   .card .fruit-dot::after{
-    content:""; position:absolute; left:8px; top:-9px; width:9px; height:6px;
-    border-radius:0 80% 0 80%; background:var(--leaf-deep);
+    content:""; position:absolute; left:8px; top:-9px; width:6px; height:6px;
+    border-radius:50%; background:var(--leaf-deep);
   }
 
   /* skills: branches with leaves */
@@ -794,7 +790,7 @@
     background:linear-gradient(90deg, var(--bark-lite), var(--bark) 70%, rgba(107,74,51,.2));
   }
   .lane-node::before{
-    width:13px; height:13px; border-radius:0 80% 0 80%;
+    width:13px; height:13px; border-radius:50%;
     background:var(--canopy);
   }
   .lane-node:hover::before, .lane-node:focus-visible::before{
@@ -807,7 +803,7 @@
   .circuit-track{ border-radius:3px; background:linear-gradient(180deg, var(--bark-lite), var(--bark)); }
   .circuit-node{ border-radius:50%; background:var(--bark); border-color:var(--bark-lite); }
   .circuit-led::before{
-    content:""; inset:3px; border-radius:0 80% 0 80%;
+    content:""; inset:3px; border-radius:50%;
     background:linear-gradient(135deg, var(--leaf), var(--leaf-deep));
     text-shadow:none;
     box-shadow:0 0 10px rgba(143,209,106,.6);
@@ -830,7 +826,7 @@
   nav a:hover{ background:var(--sun); color:var(--ink); border-color:var(--sun); }
   nav a:hover::before, nav a:focus-visible::before{ background:var(--leaf-deep); box-shadow:none; }
   .about-detail-trigger{ background:#fff; }
-  .about-detail-trigger::before{ border-radius:0 80% 0 80%; background:var(--leaf-deep); box-shadow:none; }
+  .about-detail-trigger::before{ border-radius:50%; background:var(--leaf-deep); box-shadow:none; }
   .sheet-repo{ color:var(--ink); box-shadow:4px 4px 0 var(--sun); }
   .domain-row:hover .label{ text-shadow:none; }
   .lane-tag{ color:var(--ink); background:color-mix(in srgb, var(--lane-color) 22%, white); }
@@ -924,7 +920,7 @@
     <div class="hero-copy">
       <svg class="hero-tree" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <path id="leafShape" d="M0 0 C4 -6 12 -7 17 0 C12 7 4 6 0 0Z"/>
+          <circle id="leafShape" cx="7" cy="0" r="6.5"/>
         </defs>
         <defs>
           <linearGradient id="barkGrad" x1="0" y1="1" x2="0" y2="0">
