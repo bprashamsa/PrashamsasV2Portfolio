@@ -1913,7 +1913,11 @@
     const revealEls = document.querySelectorAll('.section-head, .about-copy, .domain-row, .card, .stack-schematic, .elsewhere-card, #contact h2');
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-in');
+        io.unobserve(el);
+        setTimeout(() => { el.style.transitionDelay = ''; }, 700); // keep hover effects snappy afterwards
       });
     }, { threshold:0.12 });
     revealEls.forEach((el, i) => {
