@@ -8,15 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* custom handwriting font — scaled up a bit because its letters run small */
-  @font-face{
-    font-family:'PB Handwriting';
-    src:url('assets/PBHandwritingThick.ttf') format('truetype');
-    font-weight:400; font-style:normal; font-display:swap;
-    size-adjust:145%;
-  }
-  html{ font-synthesis:none; } /* no fake bold on the single-weight handwriting font */
-
   :root{
     /* soft daylight palette — names kept so every rule below still works */
     --bg:        #FBF8EF;   /* warm cream */
@@ -841,21 +832,6 @@
   ::selection{ background:var(--sun); color:var(--ink); }
   .sheet-deck-dot.is-active{ background:var(--sun); box-shadow:none; }
   .sheet-improvements{ background:var(--noir); }
-
-  /* ---------- bolder handwriting ----------
-     The font has one weight, so thicken it with a stroke that scales with text size. */
-  h1, h2, h3, .mono, .mark, nav a, .btn, .eyebrow, .about-detail-trigger, .about-tab,
-  .about-panel .detail-block h4, .ai-lab-status, .ai-domain-button, .ai-step-button, .ai-lab-output h5,
-  .workflow-node h4, .workflow-node::before, .domain-row .label, .domain-row .sub,
-  .card .domain-tag, .tags span, .card .link, .stack-head span, .lane-tag, .lane-node,
-  .elsewhere-status, .module-top, .module-label, .module-meta span, .module-icon .glyph, footer,
-  .sheet-tag, .sheet-project-nav button, .project-glance h4, .project-glance-item span,
-  .project-glance-detail h5, .sheet-repo, .sheet-facts dt, .sheet-tags span, .sheet-impact span,
-  .sheet-preview-title, .sheet-preview-pill, .sheet-preview-caption,
-  .mark-email::after, .elsewhere-link::after{
-    -webkit-text-stroke:0.09em currentColor;
-    paint-order:stroke fill;
-  }
 
   footer{ position:relative; }
   .footer-sprout{ display:block; width:28px; height:28px; margin:0 auto 10px; }
